@@ -1,6 +1,4 @@
-//! **Folder** is a CLI tool that allows you manage folders in your filesystem. It's cross-platform.
-//!
-//! Currently, only creating and deleting folders is supported. More operations soon!
+//! **Folder** is a CLI tool that allows you create and delete folders in your filesystem. It's cross-platform.
 //!
 //! Creating a folder looks like this:
 //!
@@ -21,35 +19,36 @@
 use folder::FolderConfig;
 use std::env;
 use std::process;
+use std::process::ExitCode;
+
+use crate::folder::Mode;
 
 mod cli;
 mod folder;
 
-fn main() -> process::ExitCode {
+fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
 
-    // Evaluate cli options first because some of them
-    // could trigger a premature exit.
+    // Evaluate cli options first because some of them could exit right away.
     cli::parse_options(&args);
     let config = parse_config(&args);
 
     match folder::run(&config) {
-        Ok(_) => process::ExitCode::from(0),
+        Ok(_) => ExitCode::from(0),
         Err(err) => {
             eprintln!("{err}");
-            process::ExitCode::from(1)
+            ExitCode::from(1)
         }
     }
 }
 
-/// Generates the configuration that will be used to run Folder.
-pub fn parse_config(args: &[String]) -> FolderConfig {
+pub fn parse_config<'a>(args: &'a [String]) -> FolderConfig<'a> {
     if args.len() < 2 {
         eprintln!("folder: More arguments needed");
         process::exit(1);
     }
 
-    let mode = folder::Mode::resolve_mode(&args[0]);
+    let mode = Mode::resolve_mode(&args[0]);
 
     let dir_name = &args[1];
 

@@ -1,12 +1,11 @@
 [package]
 name = "folder"
-version = "2.0.0"
-authors = ["Jesús Blanco"]
+version = "2.0.1"
+authors = ["Mikayeek"]
 license = "MIT"
 description = "CLI Program to manage folders."
 readme = "README.md"
-homepage = "https://github.com/YisusGaming/folder"
-repository = "https://github.com/YisusGaming/folder"
+repository = "https://github.com/MikaYxConding/folder"
 keywords = ["cli", "tools", "manager", "cli-tools", "filesystem"]
 categories = ["command-line-utilities"]
 

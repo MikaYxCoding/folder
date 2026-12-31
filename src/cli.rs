@@ -88,6 +88,7 @@ pub fn question(q: &str) -> io::Result<bool> {
     io::stdout().flush()?;
 
     loop {
+        buf.clear();
         io::stdin().read_line(&mut buf)?;
 
         match buf.to_lowercase().trim() {

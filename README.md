@@ -7,9 +7,7 @@ CLI Program to manage folders written in Rust.
 
 </div>
 
-**Folder** is a CLI tool that allows you manage folders in your filesystem. It's cross-platform.
-
-Currently, only creating and deleting folders is supported. More operations soon!
+**Folder** is a CLI tool that allows you create and delete folders in your filesystem. It's cross-platform.
 
 Creating a folder looks like this:
 

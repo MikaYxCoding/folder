@@ -12,7 +12,7 @@ impl<'a> Mode<'a> {
     /// Resolves the [`Mode`] Folder will run, which will be `Mode::NEW` if
     /// `arg` is "new", `Mode::DELETE` if `arg` is "del", or `Mode::UNKNOWN` if
     /// `arg` is anything else.
-    pub fn resolve_mode(arg: &str) -> Mode {
+    pub fn resolve_mode(arg: &'a str) -> Mode<'a> {
         match arg {
             "new" => Mode::NEW,
             "del" => Mode::DELETE,
